@@ -1,0 +1,104 @@
+{
+  "project": "Zilliz Blog Crawler",
+  "branchName": "ralph/zilliz-blog-crawler",
+  "description": "Python CLI tool to bulk-crawl all Zilliz blog articles and convert them to Markdown files",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Set up project structure and CLI argument parsing",
+      "description": "As a developer, I need the project scaffolding with dependencies and CLI entry point so that subsequent stories have a foundation to build on.",
+      "acceptanceCriteria": [
+        "Create crawl.py as the CLI entry point runnable via `python crawl.py`",
+        "Add requirements.txt with httpx, beautifulsoup4, markdownify",
+        "Parse CLI flags: --output-dir (default ./output), --delay (default 1.0), --concurrency (default 3)",
+        "Validate flags: delay >= 0, concurrency >= 1; exit with error message if invalid",
+        "Create output directory automatically if it doesn't exist",
+        "Running `python crawl.py --help` prints usage information",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Discover all blog article URLs from paginated listing",
+      "description": "As a user, I want the crawler to automatically discover all blog post URLs across all paginated listing pages so that no articles are missed.",
+      "acceptanceCriteria": [
+        "Fetch the blog listing at https://zilliz.com/blog and detect total page count",
+        "Iterate through all paginated pages to collect every article URL",
+        "Extract article URLs by parsing href attributes pointing to /blog/<slug> paths",
+        "Handle pagination edge cases (empty pages, last page with fewer articles)",
+        "Print total number of discovered article URLs to the console",
+        "If the listing page uses JS rendering or an API, detect and use the underlying data source",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Fetch and parse a single blog article into Markdown",
+      "description": "As a user, I want each blog article page fetched and its main content extracted and converted to clean Markdown.",
+      "acceptanceCriteria": [
+        "Fetch individual article page HTML given a URL",
+        "Extract the article title from the page",
+        "Extract the main article body content, excluding navigation, sidebar, footer, and ads",
+        "Convert extracted HTML to clean Markdown using markdownify or html2text",
+        "Preserve headings, paragraphs, lists, code blocks, bold/italic formatting in the output",
+        "Article title is the first # Heading in the Markdown output",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Save articles as Markdown files with skip-existing support",
+      "description": "As a user, I want each article saved as a separate .md file named after the URL slug, skipping articles that already exist on disk.",
+      "acceptanceCriteria": [
+        "Each article saved as <url-slug>.md in the output directory (e.g., zilliz-global-cluster.md)",
+        "Files are UTF-8 encoded",
+        "Skip articles whose .md file already exists in the output directory (for resumable crawls)",
+        "Print a skip message when an article is skipped",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Add concurrent crawling with configurable rate limiting",
+      "description": "As a user, I want to control crawl speed via --delay and --concurrency flags so I can balance speed vs. politeness.",
+      "acceptanceCriteria": [
+        "Use async HTTP (httpx.AsyncClient) to fetch pages concurrently",
+        "--concurrency flag limits max concurrent requests (default 3)",
+        "--delay flag sets seconds between each batch of requests (default 1.0)",
+        "Defaults are polite enough to avoid getting rate-limited or blocked",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Add error handling, retries, and progress reporting",
+      "description": "As a user, I want the crawler to handle failures gracefully, retry, show progress, and log failures so I know what happened.",
+      "acceptanceCriteria": [
+        "Retry failed HTTP requests up to 3 times with exponential backoff",
+        "Log all failed URLs with error reason to <output-dir>/failed.log",
+        "Print progress to console: [142/760] Crawling: article-slug...",
+        "Print summary on completion: total articles, succeeded, failed, skipped",
+        "Exit with non-zero code if any articles failed",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
