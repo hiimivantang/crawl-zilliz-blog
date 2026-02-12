@@ -1,3 +1,18 @@
+## Codebase Patterns
+- Entry point is `crawl.py` at project root, run via `python crawl.py`
+- Dependencies in `requirements.txt`: httpx, beautifulsoup4, markdownify
+- Use `mypy crawl.py --strict` for typechecking
+- Default branch is `master` (not `main`)
+
 # Ralph Progress Log
 Started: Thu Feb 12 18:20:19 +08 2026
+---
+
+## 2026-02-12 18:22 - US-001
+- Implemented project scaffolding: crawl.py with argparse CLI, requirements.txt
+- Files changed: crawl.py, requirements.txt
+- **Learnings for future iterations:**
+  - Default branch is `master`, not `main`
+  - `mypy crawl.py --strict` passes cleanly with `list[str] | None` type hints
+  - argparse `parser.error()` handles validation with proper exit codes
 ---
